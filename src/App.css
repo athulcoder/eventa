@@ -1,0 +1,28 @@
+/* ─── App-Level Styles ─── */
+
+/* Loading state */
+.app {
+  opacity: 0;
+  transition: opacity 0.8s var(--ease-out-expo);
+}
+
+.app--loaded {
+  opacity: 1;
+}
+
+/* Smooth section transitions */
+main {
+  position: relative;
+  z-index: 1;
+}
+
+/* Selection color */
+::selection {
+  background: rgba(201, 168, 76, 0.25);
+  color: var(--text-primary);
+}
+
+::-moz-selection {
+  background: rgba(201, 168, 76, 0.25);
+  color: var(--text-primary);
+}
