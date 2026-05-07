@@ -370,7 +370,7 @@ ul, ol {
 .three-canvas-container {
   position: fixed;
   inset: 0;
-  z-index: 1;
+  z-index: -1;
   pointer-events: none;
 }
 
