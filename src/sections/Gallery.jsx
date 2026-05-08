@@ -4,12 +4,12 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import './Gallery.css'
 
 const galleryItems = [
-  { src: 'https://images.unsplash.com/photo-1583939000140-547e1eb849cd?auto=format&fit=crop&q=80&w=1000', alt: 'Traditional Kasavu wedding attire', category: 'Traditional', span: 'gallery__item--wide' },
+  { src: 'https://image.wedmegood.com/resized-nw/700X/wp-content/uploads/2023/06/So41.png', alt: 'Traditional Kasavu wedding attire', category: 'Traditional', span: 'gallery__item--wide' },
   { src: 'https://images.unsplash.com/photo-1606293926075-69a00dbfde81?auto=format&fit=crop&q=80&w=1000', alt: 'Elegant mandapam details', category: 'Decor', span: '' },
   { src: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&q=80&w=1000', alt: 'Bride getting ready', category: 'Bridal', span: '' },
   { src: 'https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&q=80&w=1000', alt: 'Backwater houseboat reception', category: 'Destination', span: 'gallery__item--tall' },
   { src: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&q=80&w=1000', alt: 'Grand luxury reception', category: 'Luxury', span: '' },
-  { src: 'https://images.unsplash.com/photo-1583939000140-547e1eb849cd?auto=format&fit=crop&q=80&w=1000', alt: 'Sadhya feast layout', category: 'Culinary', span: 'gallery__item--wide' },
+  { src: 'https://images-luxe.outlookindia.com/2025/08/29175857/Onam_Sadhya_feast_lead_20250829.jpg', alt: 'Sadhya feast layout', category: 'Culinary', span: 'gallery__item--wide' },
   { src: 'https://images.unsplash.com/photo-1606293926075-69a00dbfde81?auto=format&fit=crop&q=80&w=1000', alt: 'Floral rangoli design', category: 'Decor', span: '' },
   { src: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&q=80&w=1000', alt: 'Couple portrait at sunset', category: 'Portraits', span: '' },
 ]
