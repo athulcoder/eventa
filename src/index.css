@@ -198,7 +198,7 @@ ul, ol {
   align-items: center;
   gap: 0.75rem;
   padding: 1rem 2.5rem;
-  background: linear-gradient(135deg, var(--accent-primary), #b8943e);
+  background: linear-gradient(135deg, var(--accent-primary), #ff6f00);
   color: var(--bg-primary);
   font-weight: 600;
   font-size: 0.95rem;
@@ -252,7 +252,7 @@ ul, ol {
 .btn-outline:hover {
   border-color: var(--accent-primary);
   color: var(--accent-primary);
-  background: rgba(201, 168, 76, 0.05);
+  background: rgba(255, 140, 0, 0.05);
   box-shadow: 0 0 20px var(--accent-glow);
 }
 

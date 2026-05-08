@@ -1,11 +1,11 @@
 import { useRef, useMemo } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
-import { Float, MeshDistortMaterial, MeshWobbleMaterial, Sphere, Torus, Cylinder } from '@react-three/drei'
+import { Float, MeshWobbleMaterial, Sphere, Cylinder, Box } from '@react-three/drei'
 import * as THREE from 'three'
 
 function ParticleField() {
   const particlesRef = useRef()
-  const count = 800
+  const count = 1200 // More particles for the "tingling" effect
 
   const positions = useMemo(() => {
     const pos = new Float32Array(count * 3)
@@ -27,8 +27,12 @@ function ParticleField() {
 
   useFrame((state) => {
     if (particlesRef.current) {
-      particlesRef.current.rotation.y = state.clock.elapsedTime * 0.015
-      particlesRef.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.01) * 0.05
+      // Jittery, fast motion for tingling effect
+      particlesRef.current.rotation.y = state.clock.elapsedTime * 0.05
+      particlesRef.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.1) * 0.05
+      // Small scale jitter
+      particlesRef.current.scale.x = 1 + Math.sin(state.clock.elapsedTime * 10) * 0.05
+      particlesRef.current.scale.y = 1 + Math.cos(state.clock.elapsedTime * 10) * 0.05
     }
   })
 
@@ -49,8 +53,8 @@ function ParticleField() {
         />
       </bufferGeometry>
       <pointsMaterial
-        size={0.04}
-        color="#f3e5ab"
+        size={0.06}
+        color="#ff8c00" // Orange particles
         transparent
         opacity={0.8}
         sizeAttenuation
@@ -61,84 +65,59 @@ function ParticleField() {
   )
 }
 
-function GoldRings() {
-  const ring1Ref = useRef()
-  const ring2Ref = useRef()
-  const groupRef = useRef()
-
+// A soft, wobbly cartoon character
+function SoftCharacter({ position, color, scale = 1, speed = 2, factor = 0.5 }) {
+  const group = useRef()
+  
   useFrame((state) => {
-    if (groupRef.current) {
-      groupRef.current.rotation.y = state.clock.elapsedTime * 0.1
-      groupRef.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.2) * 0.1
-    }
-    if (ring1Ref.current && ring2Ref.current) {
-      ring1Ref.current.rotation.x = state.clock.elapsedTime * 0.2
-      ring2Ref.current.rotation.z = state.clock.elapsedTime * 0.15
+    if (group.current) {
+      group.current.rotation.y = Math.sin(state.clock.elapsedTime * speed * 0.5) * 0.5
+      group.current.position.y += Math.sin(state.clock.elapsedTime * speed) * 0.005
     }
   })
 
   return (
-    <Float speed={1.5} rotationIntensity={0.2} floatIntensity={0.5}>
-      <group ref={groupRef} position={[2.5, 0.5, -2]}>
-        <Torus ref={ring1Ref} args={[1.2, 0.15, 32, 64]} rotation={[Math.PI / 4, 0, 0]}>
-          <MeshDistortMaterial
-            color="#d4af37"
-            roughness={0.1}
-            metalness={1}
-            distort={0.1}
-            speed={1}
-            envMapIntensity={1}
-          />
-        </Torus>
-        <Torus ref={ring2Ref} args={[1.2, 0.15, 32, 64]} position={[0.5, 0, 0]} rotation={[0, Math.PI / 4, 0]}>
-          <MeshDistortMaterial
-            color="#f3e5ab"
-            roughness={0.1}
-            metalness={0.9}
-            distort={0.1}
-            speed={1}
-            envMapIntensity={1}
-          />
-        </Torus>
-      </group>
-    </Float>
-  )
-}
-
-function DiyaLantern() {
-  const meshRef = useRef()
-
-  useFrame((state) => {
-    if (meshRef.current) {
-      meshRef.current.rotation.y = state.clock.elapsedTime * 0.2
-      meshRef.current.position.y = Math.sin(state.clock.elapsedTime * 1.5) * 0.2 - 1
-    }
-  })
-
-  return (
-    <Float speed={2} rotationIntensity={0.1} floatIntensity={0.5}>
-      <group ref={meshRef} position={[-3.5, -1, -3]}>
-        {/* Base of Diya */}
-        <Cylinder args={[0.8, 0.4, 0.4, 32]} position={[0, -0.2, 0]}>
-          <meshStandardMaterial color="#b87333" roughness={0.3} metalness={0.8} />
-        </Cylinder>
-        {/* Flame */}
-        <Sphere args={[0.3, 16, 16]} position={[0, 0.3, 0]}>
+    <Float speed={speed} rotationIntensity={0.5} floatIntensity={1.5}>
+      <group ref={group} position={position} scale={scale}>
+        {/* Soft Body */}
+        <Sphere args={[0.8, 64, 64]}>
           <MeshWobbleMaterial
-            color="#ff5722"
-            emissive="#ff9800"
-            emissiveIntensity={2}
-            roughness={0.1}
-            factor={1}
-            speed={4}
+            color={color}
+            roughness={0.2}
+            metalness={0.1}
+            factor={factor}
+            speed={speed}
           />
+        </Sphere>
+        {/* Eyes */}
+        <group position={[0, 0.1, 0.75]}>
+          <Sphere args={[0.12, 16, 16]} position={[-0.3, 0, 0]}>
+            <meshStandardMaterial color="#2d2d2d" roughness={0.5} />
+          </Sphere>
+          <Sphere args={[0.04, 16, 16]} position={[-0.3, 0.05, 0.1]}>
+            <meshBasicMaterial color="#ffffff" />
+          </Sphere>
+          
+          <Sphere args={[0.12, 16, 16]} position={[0.3, 0, 0]}>
+            <meshStandardMaterial color="#2d2d2d" roughness={0.5} />
+          </Sphere>
+          <Sphere args={[0.04, 16, 16]} position={[0.3, 0.05, 0.1]}>
+            <meshBasicMaterial color="#ffffff" />
+          </Sphere>
+        </group>
+        {/* Little floating hands/paws */}
+        <Sphere args={[0.2, 32, 32]} position={[-0.9, -0.2, 0.2]}>
+           <MeshWobbleMaterial color={color} roughness={0.2} factor={1} speed={speed} />
+        </Sphere>
+        <Sphere args={[0.2, 32, 32]} position={[0.9, -0.2, 0.2]}>
+           <MeshWobbleMaterial color={color} roughness={0.2} factor={1} speed={speed} />
         </Sphere>
       </group>
     </Float>
   )
 }
 
-function FloatingPetals() {
+function FloatingShapes() {
   const group = useRef()
 
   useFrame((state) => {
@@ -147,37 +126,39 @@ function FloatingPetals() {
     }
   })
 
-  const petals = useMemo(() => {
-    return Array.from({ length: 15 }, (_, i) => ({
+  const shapes = useMemo(() => {
+    return Array.from({ length: 20 }, (_, i) => ({
       position: [
-        (Math.random() - 0.5) * 12,
-        (Math.random() - 0.5) * 8,
-        (Math.random() - 0.5) * 8 - 2,
+        (Math.random() - 0.5) * 15,
+        (Math.random() - 0.5) * 10,
+        (Math.random() - 0.5) * 10 - 2,
       ],
       rotation: [
         Math.random() * Math.PI,
         Math.random() * Math.PI,
         Math.random() * Math.PI,
       ],
-      scale: Math.random() * 0.15 + 0.05,
-      color: Math.random() > 0.5 ? '#8b0000' : '#d4af37', // Red or Gold
-      speed: Math.random() * 2 + 1,
+      scale: Math.random() * 0.3 + 0.1,
+      color: Math.random() > 0.5 ? '#ff8c00' : '#ffb347', // Orange shades
+      speed: Math.random() * 3 + 1,
+      type: Math.random() > 0.5 ? 'box' : 'cylinder'
     }))
   }, [])
 
   return (
     <group ref={group}>
-      {petals.map((petal, i) => (
-        <Float key={i} speed={petal.speed} rotationIntensity={2} floatIntensity={1}>
-          <group position={petal.position} rotation={petal.rotation}>
-            <Cylinder args={[petal.scale, petal.scale * 0.1, 0.02, 16]} rotation={[Math.PI / 2, 0, 0]}>
-              <meshStandardMaterial
-                color={petal.color}
-                roughness={0.4}
-                metalness={0.2}
-                side={THREE.DoubleSide}
-              />
-            </Cylinder>
+      {shapes.map((shape, i) => (
+        <Float key={i} speed={shape.speed} rotationIntensity={3} floatIntensity={2}>
+          <group position={shape.position} rotation={shape.rotation} scale={shape.scale}>
+            {shape.type === 'box' ? (
+               <Box args={[1, 1, 1]}>
+                 <meshStandardMaterial color={shape.color} roughness={0.3} metalness={0.1} />
+               </Box>
+            ) : (
+               <Cylinder args={[0.5, 0.5, 1, 16]}>
+                 <meshStandardMaterial color={shape.color} roughness={0.3} metalness={0.1} />
+               </Cylinder>
+            )}
           </group>
         </Float>
       ))}
@@ -185,42 +166,29 @@ function FloatingPetals() {
   )
 }
 
-function CoupleOrbs() {
+function InteractiveMascots() {
   const group = useRef()
   
   useFrame((state) => {
     if (group.current) {
-      // Calculate a target position based on scroll to make them "navigate" the site
       const scrollY = window.scrollY
       
-      // Dynamic movement based on scroll
-      const targetX = Math.sin(scrollY * 0.002) * 5
-      const targetY = Math.cos(scrollY * 0.003) * 3
+      const targetX = Math.sin(scrollY * 0.002) * 4
+      const targetY = Math.cos(scrollY * 0.003) * 2
       const targetZ = Math.sin(scrollY * 0.001) * 2 - 1
       
-      // Smooth interpolation using lerp
       group.current.position.x = THREE.MathUtils.lerp(group.current.position.x, targetX, 0.05)
       group.current.position.y = THREE.MathUtils.lerp(group.current.position.y, targetY, 0.05)
       group.current.position.z = THREE.MathUtils.lerp(group.current.position.z, targetZ, 0.05)
       
-      // Slowly revolve around each other
-      group.current.rotation.y += 0.01
-      group.current.rotation.z += 0.005
+      group.current.rotation.y += 0.005
     }
   })
 
   return (
     <group ref={group}>
-      <Float speed={2} floatIntensity={2}>
-        <Sphere args={[0.5, 32, 32]} position={[-0.8, 0, 0]}>
-          <meshStandardMaterial color="#d4af37" emissive="#d4af37" emissiveIntensity={0.5} roughness={0.1} metalness={0.8} />
-        </Sphere>
-      </Float>
-      <Float speed={2.5} floatIntensity={2} rotationIntensity={1}>
-        <Sphere args={[0.4, 32, 32]} position={[0.8, 0.2, 0]}>
-          <meshStandardMaterial color="#8b0000" emissive="#8b0000" emissiveIntensity={0.5} roughness={0.2} metalness={0.5} />
-        </Sphere>
-      </Float>
+      <SoftCharacter position={[-1.5, 0, 0]} color="#ffb347" scale={0.8} speed={3} factor={0.6} />
+      <SoftCharacter position={[1.5, 0.5, 0]} color="#ff8c00" scale={0.6} speed={4} factor={0.8} />
     </group>
   )
 }
@@ -234,15 +202,17 @@ export default function HeroScene() {
         gl={{ antialias: true, alpha: true }}
         style={{ background: 'transparent' }}
       >
-        <ambientLight intensity={0.5} />
-        <directionalLight position={[5, 5, 5]} intensity={1.2} color="#fcf8ee" />
-        <pointLight position={[-5, -3, -5]} intensity={1} color="#ff9800" />
-        <pointLight position={[3, 3, 3]} intensity={0.8} color="#d4af37" />
+        <ambientLight intensity={0.8} />
+        <directionalLight position={[5, 10, 5]} intensity={1.5} color="#ffffff" />
+        <pointLight position={[-5, -3, -5]} intensity={1.2} color="#ffb347" />
+        <pointLight position={[3, 3, 3]} intensity={1} color="#ff8c00" />
+        
         <ParticleField />
-        <GoldRings />
-        <DiyaLantern />
-        <FloatingPetals />
-        <CoupleOrbs />
+        <FloatingShapes />
+        <InteractiveMascots />
+        
+        {/* Additional background mascot */}
+        <SoftCharacter position={[3.5, -2, -3]} color="#ff5722" scale={1.2} speed={1.5} factor={0.4} />
       </Canvas>
     </div>
   )
