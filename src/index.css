@@ -6,24 +6,24 @@
 /* ─── CSS Variables ─── */
 :root {
   /* Colors */
-  --bg-primary: #120508;
-  --bg-secondary: #1a0b0f;
-  --bg-card: #2a111a;
-  --bg-glass: rgba(212, 175, 55, 0.05);
-  --bg-glass-hover: rgba(212, 175, 55, 0.1);
+  --bg-primary: #ffffff;
+  --bg-secondary: #fff5eb;
+  --bg-card: #ffffff;
+  --bg-glass: rgba(255, 255, 255, 0.6);
+  --bg-glass-hover: rgba(255, 255, 255, 0.8);
 
-  --text-primary: #fcf8ee;
-  --text-secondary: #d1c1a5;
-  --text-muted: #8c7a6b;
+  --text-primary: #2d2d2d;
+  --text-secondary: #555555;
+  --text-muted: #888888;
 
-  --accent-primary: #d4af37;
-  --accent-secondary: #f3e5ab;
-  --accent-glow: rgba(212, 175, 55, 0.4);
-  --accent-red: #8b0000;
-  --accent-red-glow: rgba(139, 0, 0, 0.4);
+  --accent-primary: #ff8c00;
+  --accent-secondary: #ffb347;
+  --accent-glow: rgba(255, 140, 0, 0.4);
+  --accent-red: #ff5722;
+  --accent-red-glow: rgba(255, 87, 34, 0.4);
 
-  --border-subtle: rgba(212, 175, 55, 0.1);
-  --border-accent: rgba(212, 175, 55, 0.3);
+  --border-subtle: rgba(255, 140, 0, 0.1);
+  --border-accent: rgba(255, 140, 0, 0.3);
 
   /* Typography */
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
